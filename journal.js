@@ -1,6 +1,40 @@
 // 山居日志数据：新笔记加到数组最前面即可。pathway 取值: tea martial wild youth food farm zen
 window.JOURNAL = [
  {
+  "title": "2026年12月27日 December 27, 2026",
+  "url": "https://youtube.com/shorts/exxLSuuaetg",
+  "date": "2026-12-27",
+  "type": "video",
+  "pathway": "farm",
+  "cover": "images/journal/yt-exxLSuuaetg.jpg"
+ },
+ {
+  "title": "平安日惊喜 A Christmas Surprise",
+  "url": "https://youtube.com/shorts/bwSd6mvcQ0A",
+  "date": "2026-12-24",
+  "type": "video",
+  "pathway": "farm",
+  "cover": "images/journal/yt-bwSd6mvcQ0A.jpg"
+ },
+ {
+  "title": "平安夜掀开鸭窝，竟藏着9个鸭蛋！ 9 Hidden Duck Eggs on Christmas Eve!",
+  "url": "https://youtube.com/shorts/ceS_R8OU6QM",
+  "date": "2026-12-24",
+  "type": "video",
+  "pathway": "farm",
+  "cover": "images/journal/yt-ceS_R8OU6QM.jpg"
+ },
+ {
+  "title": "松下小憩 · 天伦之乐 A Nap Under the Pine · Family Joy",
+  "url": "videos/hammock-nap-under-the-pine.mp4",
+  "date": "2026-12-15",
+  "type": "video",
+  "pathway": "farm",
+  "cover": "images/journal/hammock-nap-under-the-pine.jpg",
+  "video_src": "videos/hammock-nap-under-the-pine.mp4",
+  "credit": "Music: \"Carefree\" Kevin MacLeod (incompetech.com), Licensed under CC BY 4.0, http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
   "title": "感恩节快乐 · 苍岭清舍一家人 Happy Thanksgiving from Our Whole Family",
   "url": "https://youtube.com/shorts/x4f4xPMjhao",
   "date": "2026-11-26",

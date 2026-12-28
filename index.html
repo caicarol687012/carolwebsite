@@ -74,21 +74,15 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        @keyframes bannerGlow { 0%,100% { box-shadow: inset 0 0 0 rgba(212,184,149,0); } 50% { box-shadow: inset 0 0 40px rgba(212,184,149,0.25); } }
-        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-        @keyframes softPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212,184,149,0.6); } 50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(212,184,149,0); } }
-        @keyframes dotBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
-        #gatherings-banner { animation: bannerGlow 4s ease-in-out infinite; background-image: linear-gradient(110deg, transparent 30%, rgba(212,184,149,0.12) 50%, transparent 70%); background-size: 200% 100%; }
-        #gatherings-banner.shine { animation: bannerGlow 4s ease-in-out infinite, shimmer 6s linear infinite; }
-        .live-dot { display:inline-block; width:8px; height:8px; border-radius:9999px; background:#D4B895; margin-right:10px; animation: dotBlink 1.6s ease-in-out infinite; vertical-align: middle; }
-        .pulse-btn { animation: softPulse 2.2s ease-in-out infinite; }
-        #signupPop { transition: opacity .6s ease; }
-        #signupPop .pop-card { transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease; transform: translateY(40px); opacity: 0; }
-        #signupPop.show { opacity: 1; pointer-events: auto; }
-        #signupPop[hidden] { display: none !important; }
-        body { padding-bottom: 64px; }
-        #signupPop.show .pop-card { transform: translateY(0); opacity: 1; }
-        @media (prefers-reduced-motion: reduce) { #gatherings-banner, .live-dot, .pulse-btn { animation: none !important; } }
+        #journal-video-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,20,20,.85); }
+        #journal-video-modal[hidden] { display: none !important; }
+        #journal-video-modal .jv-panel { width: 100%; max-width: 480px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; background: #2C2C2C; color: #F7F5F0; border: 1px solid #D4B895; padding: 16px; }
+        #journal-video-modal .jv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        #journal-video-title { font-size: 16px; line-height: 1.5; color: #D4B895; }
+        #journal-video-modal .jv-close { flex: none; width: 36px; height: 36px; font-size: 30px; line-height: 1; color: #F7F5F0; cursor: pointer; }
+        #journal-video-modal video { display: block; width: 100%; max-height: 70vh; max-height: 70dvh; background: #000; object-fit: contain; }
+        #journal-video-modal .jv-credit { margin-top: 12px; font-size: 12px; line-height: 1.6; color: #ddd; overflow-wrap: anywhere; }
+        #journal-video-modal .jv-credit a { color: #D4B895; text-decoration: underline; }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-pine selection:text-offwhite">
@@ -104,7 +98,6 @@
             <a href="#about" class="hover:text-wood transition-colors">关于 About</a>
             <a href="#pathways" class="hover:text-wood transition-colors">七大板块 Pathways</a>
             <a href="#journal" class="hover:text-wood transition-colors">山居日志 Journal</a>
-            <a href="gatherings/" class="hover:text-wood transition-colors">雅集 Gatherings</a>
             <a href="#contact" class="hover:text-wood transition-colors">联系 Contact</a>
         </nav>
 
@@ -120,7 +113,6 @@
         <a href="#about" class="font-serifcn tracking-widest text-xl hover:text-wood" onclick="toggleMenu()">关于 About</a>
         <a href="#pathways" class="font-serifcn tracking-widest text-xl hover:text-wood" onclick="toggleMenu()">七大板块 Pathways</a>
         <a href="#journal" class="font-serifcn tracking-widest text-xl hover:text-wood" onclick="toggleMenu()">山居日志 Journal</a>
-            <a href="gatherings/" class="font-serifcn tracking-widest text-xl hover:text-wood" onclick="toggleMenu()">雅集 Gatherings</a>
         <a href="#contact" class="font-serifcn tracking-widest text-xl hover:text-wood" onclick="toggleMenu()">联系 Contact</a>
     </div>
 
@@ -151,20 +143,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Gatherings Banner (data in gatherings/events.js) -->
-    <section id="gatherings-banner" class="shine bg-pine text-offwhite py-6 px-6 md:px-12">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-            <p class="font-serifcn tracking-widest text-base md:text-lg"><span class="live-dot"></span><span class="text-wood mr-3">雅集 Gatherings</span><span id="gb-title">苍岭清舍 · 三日武学雅集</span></p>
-            <a id="gb-link" href="gatherings/" class="pulse-btn border border-wood text-wood px-6 py-2 text-sm tracking-[0.2em] hover:bg-wood hover:text-charcoal transition-colors">了解详情 Details</a>
-        </div>
-    </section>
-    <script src="gatherings/events.js?v=1120b"></script>
-    <script>
-    (function(){var e=(window.GATHERINGS||[]).filter(function(x){return x.upcoming;})[0];
-    if(!e){return;}document.getElementById('gb-title').textContent=e.title_cn+' · '+e.when_cn+' ｜ '+e.title_en+' · '+e.when_en;
-    document.getElementById('gb-link').href='gatherings/'+e.page;})();
-    </script>
 
     <!-- Core Motto Section -->
     <section class="py-24 md:py-32 px-6 bg-offwhite">
@@ -434,7 +412,7 @@
             </p>
         </div>
     </section>
-    <script src="journal.js?v=20261127"></script>
+    <script src="journal.js?v=20261228"></script>
     <script>
     (function () {
         var PATHS = [
@@ -443,10 +421,93 @@
             ['food', '食养', 'Nourishing'], ['farm', '耕读', 'Farming'], ['zen', '禅修', 'Meditation']
         ];
         var NAME = {}; PATHS.forEach(function (p) { NAME[p[0]] = p[1]; });
-        var data = (window.JOURNAL || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+        var data = (window.JOURNAL || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
         var grid = document.getElementById('journal-grid');
         var bar = document.getElementById('journal-filters');
         function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+        function attr(t) { return esc(t || '').replace(/"/g, '&quot;'); }
+        var lightbox = null, lastFocus = null, prevOverflow = '';
+        function closeLightbox() {
+            if (!lightbox || lightbox.hidden) return;
+            var v = lightbox.querySelector('video');
+            v.pause();
+            v.removeAttribute('src');
+            v.removeAttribute('poster');
+            v.load();
+            lightbox.hidden = true;
+            document.body.style.overflow = prevOverflow;
+            if (lastFocus) { lastFocus.focus({ preventScroll: true }); lastFocus = null; }
+        }
+        function buildLightbox() {
+            lightbox = document.createElement('div');
+            lightbox.id = 'journal-video-modal';
+            lightbox.hidden = true;
+            lightbox.setAttribute('role', 'dialog');
+            lightbox.setAttribute('aria-modal', 'true');
+            lightbox.setAttribute('aria-labelledby', 'journal-video-title');
+            lightbox.innerHTML =
+                '<div class="jv-panel">' +
+                '<div class="jv-head"><h3 id="journal-video-title" class="font-serifcn"></h3>' +
+                '<button type="button" class="jv-close" aria-label="关闭 Close">&times;</button></div>' +
+                '<video controls playsinline webkit-playsinline preload="none"></video>' +
+                '<p class="jv-credit font-sans"></p></div>';
+            document.body.appendChild(lightbox);
+            lightbox.querySelector('.jv-close').addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function (ev) { if (ev.target === lightbox) closeLightbox(); });
+        }
+        function openLightbox(n, trigger) {
+            if (!lightbox) buildLightbox();
+            lastFocus = trigger;
+            prevOverflow = document.body.style.overflow;
+            lightbox.querySelector('#journal-video-title').textContent = n.title;
+            var v = lightbox.querySelector('video');
+            if (n.cover) v.poster = n.cover;
+            v.src = n.video_src;
+            var credit = lightbox.querySelector('.jv-credit');
+            credit.textContent = '';
+            if (n.credit) {
+                var text = n.credit;
+                var link = 'http://creativecommons.org/licenses/by/4.0/';
+                var at = text.indexOf(link);
+                if (at >= 0) {
+                    credit.appendChild(document.createTextNode(text.slice(0, at)));
+                    var a = document.createElement('a');
+                    a.href = 'https://creativecommons.org/licenses/by/4.0/';
+                    a.target = '_blank'; a.rel = 'noopener'; a.textContent = link;
+                    credit.appendChild(a);
+                    credit.appendChild(document.createTextNode(text.slice(at + link.length)));
+                } else {
+                    credit.textContent = text;
+                }
+            }
+            credit.hidden = !n.credit;
+            lightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
+            lightbox.querySelector('.jv-close').focus({ preventScroll: true });
+            var playing = v.play();
+            if (playing && playing.catch) playing.catch(function () {});
+        }
+        grid.addEventListener('click', function (ev) {
+            var card = ev.target.closest ? ev.target.closest('a[data-local-video]') : null;
+            if (!card) return;
+            if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            ev.preventDefault();
+            openLightbox(data[Number(card.getAttribute('data-local-video'))], card);
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (!lightbox || lightbox.hidden) return;
+            if (ev.key === 'Escape') { closeLightbox(); return; }
+            if (ev.key === 'Tab') {
+                var f = Array.prototype.filter.call(lightbox.querySelectorAll('button, video, a[href]'), function (el) {
+                    return !el.closest('[hidden]');
+                });
+                if (!f.length) return;
+                var first = f[0], last = f[f.length - 1];
+                if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+                else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+            }
+        });
+
         function render(key) {
             grid.innerHTML = data.filter(function (n) { return key === 'all' || n.pathway === key; }).map(function (n) {
                 var cover = n.cover
@@ -454,7 +515,10 @@
                     : '<div class="w-full h-full flex items-center justify-center bg-pine text-offwhite font-serifcn text-3xl tracking-widest">' + esc(NAME[n.pathway] || '山居') + '</div>';
                 var badge = n.type === 'video'
                     ? '<span class="absolute top-2 right-2 bg-charcoal/70 text-offwhite text-[10px] font-sans tracking-widest px-2 py-1">▶ 视频</span>' : '';
-                return '<a href="' + n.url + '" target="_blank" rel="noopener" class="group block border border-gray-700 hover:border-wood transition-colors">' +
+                var linkAttrs = n.video_src
+                    ? 'href="' + attr(n.video_src) + '" data-local-video="' + data.indexOf(n) + '" aria-haspopup="dialog"'
+                    : 'href="' + n.url + '" target="_blank" rel="noopener"';
+                return '<a ' + linkAttrs + ' class="group block border border-gray-700 hover:border-wood transition-colors">' +
                     '<div class="relative aspect-[3/4] overflow-hidden bg-gray-800">' + cover + badge + '</div>' +
                     '<div class="p-4">' +
                     '<span class="inline-block text-[10px] font-sans tracking-widest text-wood border border-wood/60 px-2 py-0.5 mb-3">' + esc(NAME[n.pathway] || '') + '</span>' +
@@ -503,13 +567,6 @@
                 </div>
             </div>
 
-            <!-- Gatherings card (form removed: it had no way to send) -->
-            <div class="lg:w-1/2 bg-white p-8 md:p-12 shadow-sm border border-gray-100 flex flex-col justify-center">
-                <h4 class="font-serifcn text-2xl text-charcoal tracking-widest mb-4">雅集 Gatherings</h4>
-                <p class="font-sans text-charcoal leading-loose mb-4">苍岭清舍 · 三日武学雅集：2026年11月22日—24日，武学博士马文国教授莅临山中。</p>
-                <p class="font-serifen text-mist italic leading-relaxed mb-8">Three-Day Martial Arts Gathering: November 22–24, 2026, with Professor Ma Wenguo, a doctor of martial arts.</p>
-                <a href="gatherings/2026-11-shanju-yaji.html#signup" class="self-start bg-charcoal text-offwhite py-4 px-12 font-sans text-sm tracking-[0.2em] hover:bg-wood transition-colors uppercase">立即报名 Sign Up</a>
-            </div>
         </div>
     </section>
 
@@ -518,55 +575,6 @@
         <p>© 2026 苍岭清舍 · Eastern Mountain Life. ALL RIGHTS RESERVED.</p>
     </footer>
 
-
-    <!-- Sticky gathering bar -->
-    <div id="yajiBar" style="position:fixed;left:0;right:0;bottom:0;z-index:9000" class="bg-pine text-offwhite shadow-2xl border-t-2 border-wood">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 px-3 py-3 font-sans text-sm">
-            <span class="font-serifcn tracking-widest whitespace-nowrap">三日武学雅集 · 11/22–24</span>
-            <span class="flex gap-2 shrink-0"><a href="gatherings/2026-11-shanju-yaji.html" class="border border-wood text-wood px-3 py-2 whitespace-nowrap">了解详情</a><a href="gatherings/2026-11-shanju-yaji.html#signup" class="bg-wood text-charcoal px-3 py-2 whitespace-nowrap">立即报名</a></span>
-        </div>
-    </div>
-    <!-- Sign-up pop-up (driven by gatherings/events.js) -->
-    <div id="signupPop" class="fixed inset-0 flex items-center justify-center p-4 bg-charcoal/60 opacity-0 pointer-events-none" style="position:fixed;inset:0;z-index:9999" role="dialog" aria-modal="true" aria-labelledby="sp-title" hidden>
-        <div class="pop-card relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-offwhite border-t-4 border-wood shadow-2xl p-8 sm:p-10 text-center">
-            <button id="sp-close" type="button" aria-label="关闭 Close" class="absolute top-3 right-4 text-mist hover:text-charcoal text-3xl leading-none">&times;</button>
-            <p class="font-sans text-xs tracking-[0.25em] text-pine mb-3"><span class="live-dot"></span>山居雅集报名中 · Gathering sign-up open</p>
-            <h3 id="sp-title" class="font-serifcn text-2xl sm:text-3xl tracking-widest text-charcoal mb-1"></h3>
-            <p id="sp-title-en" class="font-serifen italic text-mist mb-4"></p>
-            <p id="sp-when" class="whitespace-pre-line font-sans text-sm tracking-widest text-earth mb-2"></p>
-            <p id="sp-notice" class="font-sans text-sm tracking-wider text-wood font-semibold mb-4" hidden></p>
-            <p id="sp-until" class="font-sans text-xs tracking-widest text-mist mb-4"></p>
-            <p id="sp-intro" class="font-serifcn text-sm leading-relaxed text-charcoal mb-1"></p>
-            <p id="sp-intro-en" class="font-serifen italic text-sm text-mist mb-6"></p>
-            <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                <a id="sp-more" href="gatherings/" class="pulse-btn inline-block w-full sm:w-auto bg-pine text-offwhite px-8 py-4 font-sans text-base tracking-[0.2em] hover:bg-charcoal transition-colors">了解详情 Learn More</a>
-                <a id="sp-go" href="gatherings/" class="inline-block w-full sm:w-auto border border-charcoal text-charcoal px-8 py-3 sm:py-4 font-sans text-sm tracking-[0.2em] hover:bg-charcoal hover:text-offwhite transition-colors">立即报名 Sign Up</a>
-            </div>
-        </div>
-    </div>
-    <script>
-    (function(){
-        var today=new Date(); var t=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
-        var e=(window.GATHERINGS||[]).filter(function(x){return x.upcoming&&x.signup_open&&(!x.signup_until||t<=x.signup_until);})[0];
-        if(!e){return;}
-        var key='signupPopClosed:'+e.page, last=0;
-        try{last=sessionStorage.getItem(key);}catch(err){}
-        if(last){return;}
-        var pop=document.getElementById('signupPop');
-        document.getElementById('sp-title').textContent=e.title_cn;
-        document.getElementById('sp-title-en').textContent=e.title_en;
-        document.getElementById('sp-when').textContent=e.when_cn+'\n'+e.when_en;
-        if(e.signup_until){var d=e.signup_until.split('-');document.getElementById('sp-until').textContent='报名截至 '+(+d[1])+'月'+(+d[2])+'日 · Sign up by '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d[1]-1]+' '+(+d[2]);}
-        document.getElementById('sp-go').href='gatherings/'+e.page+'#signup';
-        document.getElementById('sp-more').href='gatherings/'+e.page;document.getElementById('sp-intro').textContent=e.intro_cn||'';document.getElementById('sp-intro-en').textContent=e.intro_en||'';
-        if(e.notice_cn||e.notice_en){var n=document.getElementById('sp-notice');n.textContent=(e.notice_cn||'')+(e.notice_cn&&e.notice_en?'\n':'')+(e.notice_en||'');n.style.whiteSpace='pre-line';n.hidden=false;}
-        function close(){pop.classList.remove('show');document.documentElement.style.overflow='';document.body.style.overflow='';try{sessionStorage.setItem(key,'1');}catch(err){}setTimeout(function(){pop.hidden=true;},600);}
-        document.getElementById('sp-close').onclick=close;
-        pop.addEventListener('click',function(ev){if(ev.target===pop){close();}});
-        document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden){close();}});
-        pop.hidden=false;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';requestAnimationFrame(function(){requestAnimationFrame(function(){pop.classList.add('show');});});
-    })();
-    </script>
 
     <!-- Interactive Scripts -->
     <script>
